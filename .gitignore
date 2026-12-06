@@ -1,0 +1,78 @@
+# ---------------------------------------------------------------------------
+# MSR 2027 Skill-Harness Boundary - repository ignore rules
+# Rule: source, docs, paper sources and *small* evidence samples are tracked.
+#       Large raw data, build products, caches and personal config are not.
+# ---------------------------------------------------------------------------
+
+# --- LaTeX build products -------------------------------------------------
+paper/build/
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.xdv
+*.bcf
+*.run.xml
+# intermediate PDFs outside paper/build
+paper/main.pdf
+paper/*.pdf.tmp
+
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- Data / results that must not be committed ----------------------------
+# Full GitSkills snapshot (44.4 GB) is fetched, never committed.
+data/raw/*.db
+data/raw/*.sqlite
+data/raw/*.sqlite3
+data/raw/*.zip
+data/raw/*.parquet
+data/raw/downloads/
+data/raw/hf/
+data/interim/*.parquet
+data/processed/*.csv.gz
+# Keep curated, small, human-reviewed tables only:
+!data/processed/analysis_units.csv
+!data/processed/pilot_labels.csv
+
+# --- Logs / scratch -------------------------------------------------------
+logs/*.log
+logs/tmp/
+.audit_tmp/
+tmp/
+scratch/
+*.tmp
+
+# --- Editor / OS ----------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Secrets / local config ----------------------------------------------
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+token.txt
+local.mk
+
+# --- Task instruction file must never enter the repository ----------------
+*instruct*.md

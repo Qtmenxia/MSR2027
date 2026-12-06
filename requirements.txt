@@ -1,0 +1,7 @@
+# Runtime requirements for the analysis code and paper tooling.
+# Install with:  python -m pip install -r requirements.txt
+pandas>=2.0
+matplotlib>=3.7
+pytest>=8.0
+pypdf>=4.0
+PyMuPDF>=1.24
