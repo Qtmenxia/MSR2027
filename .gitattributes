@@ -1,0 +1,18 @@
+# Keep evidence samples byte-identical: their SHA-256 is recorded in
+# data/raw/pilot/SOURCES.csv and must survive a clone on Windows.
+# (-text disables CRLF conversion on checkout.)
+data/raw/pilot/** -text
+
+# Binary artefacts
+*.pdf binary
+*.png binary
+*.db binary
+*.parquet binary
+
+# Normalise text sources so diffs stay readable across members
+*.md text eol=lf
+*.py text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.csv text eol=lf
+Makefile text eol=lf
