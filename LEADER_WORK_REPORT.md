@@ -59,7 +59,7 @@ msr2027-skill-harness-boundary/          84 个受控文件，0.7 MB（不含 .g
 
 - 初始化：`git init -b main`（**未**重复初始化任何既有仓库）
 - 本地身份：`MSR2027 Research <research@msr2027.invalid>`（避免个人身份进入历史，符合双盲准备）
-- 远程：**未创建、未推送**（无授权地址 + 本阶段不公开，见 DL-012）
+- 远程：`origin = https://github.com/Qtmenxia/MSR2027.git`；`main`、5 条成员分支、标签 `v0.1.0-framework` 已推送（DL-015）。此前 `git clone` 被 reset 的问题已消失，实测可从远程全新克隆并编译通过。
 
 提交历史（`git log --oneline`，共 10 次）：
 
@@ -254,6 +254,7 @@ check_repo.py:
 - [x] `README.md` / `AGENTS.md` / `CONTRIBUTING.md` / `.gitignore`（+ `.gitattributes`）
 - [x] `docs/ literature/ tasks/ data/ src/ scripts/ results/ paper/ logs/`
 - [x] 五人分支与协作规范（5 条分支 + CONTRIBUTING）
+- [x] 远程仓库 `github.com/Qtmenxia/MSR2027`（6 条分支 + tag 已推送，全新克隆可编译）
 - [x] 原始数据与大文件不会被误提交（`.gitignore` 覆盖 `*.db/*.parquet/paper/build/`；`check_repo.py` 校验）
 
 ### B. 研究规范
@@ -299,7 +300,7 @@ check_repo.py:
 | 4 | RQ1–RQ3 统计结果 | 依赖 1–3 | M5 于 12-18–12-20 |
 | 5 | 论文 88 处 `\tbd{}` | **故意保留**，禁止编造 | 12-21–12-22 填数并清零；`make check --strict` 把关 |
 | 6 | Codebook v1.1 冻结 | 需先导反馈 | 12-09 |
-| 7 | 远程仓库/匿名镜像 | 无授权 + 双盲 + DL-012 | 投稿时按 `docs/07` §3 处理 |
+| 7 | 匿名镜像 / 仓库可见性 | 远程已推送，但仓库为 public（账号名可识别），与双盲冲突（DL-015） | 投稿前转 private 或建 `anonymous.4open.science` 镜像，按 `docs/07` §2.4 执行 |
 | 8 | Tier-F（44.4 GB）稳健性检验 | 时间与磁盘成本 | 仅在 Tier-S 分析完成后视时间决定 |
 
 > 任务书 §5.7 明确"缺 LaTeX 时不得假装编译通过"。本机 LaTeX 可用，**PDF 为真实编译产物**；但论文内容仍是框架，**没有任何实证数字**，这一点在论文内以 `\tbd` 显式标注，而非用假数据填充。

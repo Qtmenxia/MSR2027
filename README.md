@@ -100,12 +100,26 @@ make PYTHON=$PY check
 
 接口契约见 [`docs/06_team_workflow.md`](docs/06_team_workflow.md) §3；每周进度填 [`docs/team_status.md`](docs/team_status.md)。
 
+### 6.1 远程仓库
+
+```bash
+git clone https://github.com/Qtmenxia/MSR2027.git
+cd MSR2027
+git checkout member2/data        # 换成自己的分支
+git fetch origin && git rebase origin/main
+git push origin member2/data
+```
+
+- `origin` 已配置，`main` / 5 条成员分支 / 标签 `v0.1.0-framework` 均已推送（DL-015）。
+- **注意**：仓库当前为 public，账号名可识别，与投稿双盲冲突。投稿前必须转 private 或改用 `anonymous.4open.science` 匿名镜像，且论文中不写仓库 URL（见 [`docs/07_validity_and_ethics.md`](docs/07_validity_and_ethics.md) §2.4）。
+
 ## 7. 当前状态（2026-12-06）
 
 | 交付物 | 状态 |
 |---|---|
 | 工作区审计 | ✅ `WORKSPACE_AUDIT.md` |
 | 统一仓库 + Git 工作流 | ✅ 初始化完成（`main` + 5 条成员分支） |
+| 远程仓库推送 | ✅ `github.com/Qtmenxia/MSR2027`（public，投稿前需转 private/匿名镜像） |
 | 项目文档 00–07 | ✅ 完成，v1.0 冻结 |
 | 文献矩阵 + 7 篇核心笔记 + BibTeX | ✅ 逐条核验（arXiv API / Zenodo / ACM DOI） |
 | Codebook v1.0（含 4 个真实正反例） | ✅ 先导可用；待 40 条先导标注后冻结 |

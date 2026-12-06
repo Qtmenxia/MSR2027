@@ -122,6 +122,19 @@
 
 ---
 
+## DL-015 · 远程仓库：GitHub `Qtmenxia/MSR2027`，已推送
+
+- **日期**：2026-12-06
+- **决策**：以 `https://github.com/Qtmenxia/MSR2027.git` 为 `origin`；推送 `main`、5 条成员分支与标签 `v0.1.0-framework`；此后按 `CONTRIBUTING.md` 的 PR 流程协作。**Supersedes: DL-012**（"不推送远程"）。
+- **原因**：负责人提供仓库地址并明确授权推送；五名成员需要共享基线；本机 git-over-HTTPS 已恢复（此前 `git clone` 被 reset，现已实测可克隆）。
+- **影响**：
+  1. 仓库当前**可匿名读取（public）**，GitHub 账号 `Qtmenxia` 可见 → 与投稿双盲要求冲突（见 `docs/07_validity_and_ethics.md` §2.4）。
+  2. 提交身份为中性的 `MSR2027 Research <research@msr2027.invalid>`，历史中无个人姓名/邮箱；仓库内容不含原始 44.4 GB 数据、不含 PDF 编译产物。
+- **缓解**：投稿前将仓库设为 private，或改用 `anonymous.4open.science` 匿名镜像；论文正文/致谢不出现仓库 URL；若最终公开，需先检查提交历史与 README 是否含身份线索。
+- **确认人**：M1（负责人授权）
+
+---
+
 ## 待决提案（Open）
 
 | ID | 提案 | 提出人 | 状态 |

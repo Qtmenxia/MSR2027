@@ -19,7 +19,19 @@ main                              ← 始终可编译、可复现的"发布状�
 2. 每个人只在自己分支上工作；跨分支改动先沟通。禁止 `git push --force` 到 `main`。
 3. `main` 必须始终满足：`make test` 通过、`make check` 通过（或明确记录已知失败项）。
 4. 合并前先 `git fetch && git rebase origin/main`（无远程时 `git rebase main`），保持线性历史。
-5. 本阶段**不创建、不推送任何远程仓库**，除非负责人提供仓库地址与授权。Git 身份若为个人账号，公开前必须按 `docs/07_validity_and_ethics.md` §4 脱敏。
+5. 远程仓库为 `https://github.com/Qtmenxia/MSR2027.git`（`origin`），已推送 `main` 与 5 条成员分支（DL-015）。仍然**禁止** `git push --force` 到 `main`；成员分支的强制推送仅限本人分支且需先告知负责人。
+
+6. 成员首次接入：
+
+   ```powershell
+   git clone https://github.com/Qtmenxia/MSR2027.git
+   cd MSR2027
+   git checkout member2/data      # 换成自己的分支
+   ```
+
+   推送前先 `git fetch origin && git rebase origin/main`，再 `git push origin <你的分支>`；合并仍走 PR（至少 1 人 review）。
+
+7. 仓库当前为 **public**，账号名可识别。投稿前必须按 `docs/07_validity_and_ethics.md` §2.4 处理（转 private 或匿名镜像），**不得**在论文中写入仓库 URL。
 
 ## 2. 提交信息
 

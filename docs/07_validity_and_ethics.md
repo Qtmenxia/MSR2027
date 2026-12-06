@@ -70,8 +70,13 @@
 
 1. 论文**不得**出现作者姓名、单位、邮箱、致谢、基金号。
 2. 自引一律第三人称；"our previous work" → "X et al. [n]"。
-3. 仓库在投稿前**不公开**；若需公开，用匿名镜像（如 `anonymous.4open.science`）并清除 Git 历史中的身份。
-4. `make check` 会扫描常见姓名/邮箱模式；提交前再人工核对 PDF 元数据（`pdfinfo` / PyMuPDF 读取 Author 字段）。
+3. **当前状态（2026-12-06）**：代码已推送到 `https://github.com/Qtmenxia/MSR2027.git`，仓库为 public，GitHub 账号名可识别（DL-015）。提交身份已设为中性的 `MSR2027 Research`，历史中无个人姓名/邮箱，但这**不足以**满足双盲。
+4. **投稿前必须**完成其一：
+   - 将仓库设为 **private**（设置 → Danger Zone → Change visibility），或
+   - 使用 `anonymous.4open.science` 生成匿名镜像，论文中只引用镜像；
+   并在论文中**不出现**仓库 URL。
+5. `make check` 会扫描正文的姓名/邮箱模式；提交前再人工核对 PDF 元数据（`pdfinfo` / PyMuPDF 读取 Author 字段）。
+6. 若最终决定公开，公开前检查提交历史、README、`data/raw/pilot/SOURCES.csv` 是否含身份线索。
 
 ### 2.5 LLM 使用披露
 
@@ -100,7 +105,7 @@
 
 | 产物 | 是否公开 | 方式 | 时点 |
 |---|---|---|---|
-| 分析代码（`src/`, `scripts/`） | 是 | 匿名仓库（4open.science）→ 接收后 GitHub | 投稿时匿名，接收后公开 |
+| 分析代码（`src/`, `scripts/`） | 是 | 现有 GitHub 仓库 → 投稿前转 private，评审期用 `anonymous.4open.science` 镜像 | 投稿时匿名，接收后公开 |
 | `analysis_units.csv`（派生，无 PII） | 是 | 同上 | 投稿时匿名 |
 | 标注表（`labels_final.csv`） | 是 | 同上；不含原文长引用 | 接收后 |
 | 原始 GitSkills DB | 否（指向官方 DOI） | 引用 Zenodo | 始终 |
