@@ -1,0 +1,38 @@
+\section{Related Work}
+\label{sec:related}
+
+\emph{Harness architecture.} A source-code anatomy of eleven production coding
+harnesses defines seven canonical subsystems, reports 29 recurring design
+patterns, and observes that \texttt{SKILL.md} skills are adopted in 9 of 11
+systems, ahead of MCP at 8 of 11~\cite{harnesseng2026}. We share its
+object---the harness---but read the other side of the boundary.
+
+\emph{Skill harnessing.} A multivocal review of 36 practitioner systems and 51
+papers distils ten patterns into a four-layer reference architecture (supply
+chain, mediation, execution control, evidence and
+feedback)~\cite{harnessingskills2026}; evaluating eight systems, it finds the
+first three broadly realised and 14 of 15 ratings in the evidence layer partial
+or unestablished. That architecture is normative; we turn its layers into
+measurable annotation targets.
+
+\emph{Formalising skills.} SIGIL compiles a prose skill into an executable
+harness through a typed representation separating model-owned cognition from
+code-owned mechanism; across 30 skills and two model generations, prose agents
+perform 56\% of their own mandated steps against 86\% for compiled
+harnesses~\cite{sigil2026}. Formal Skill moves workflow state, policy
+enforcement, and completion discipline into a runtime abstraction with JSON
+metadata, action schemas, and hooks~\cite{formalskill2026}, and Skill VM
+compiles 118,000 skills for portable execution~\cite{skillvm2026}. If mechanism
+beats prose by that margin, the share of real skill content that is merely
+instructed is worth measuring.
+
+\emph{Empirical skill studies.} SkillsBench pairs 87 tasks with curated skills
+and deterministic verifiers across 18 model-harness configurations, finding pass
+rates rising from 33.9\% to 50.5\%~\cite{skillsbench2026}. An evolution study of
+84,200 skills and 750,898 commits finds reliability under-addressed and
+evolution concentrated in project-coupled
+skills~\cite{howskillsevolve2026}. A study of 2,853 repositories finds skills
+relying predominantly on static instructions rather than executable
+scripts~\cite{galster2026}---the closest prior signal to our RQ2, but a
+presence-level statistic. GitSkills supplies the population and descriptive
+statistics~\cite{gitskills2027} but no semantic labels.

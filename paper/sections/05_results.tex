@@ -1,0 +1,81 @@
+\section{Results}
+\label{sec:results}
+
+% INTERNAL-TODO: every \tbd below must be replaced from results/tables/*.csv,
+% and each replacement must carry a "% src: results/tables/..." comment.
+
+\subsection{RQ1: what skills encapsulate}
+Table~\ref{tab:rq1} reports the prevalence of the four classes over the 400
+sampled skills. Skill-native content is present in \tbd\% of skills,
+harness-native in \tbd\%, tool/action in \tbd\%, and project-context in
+\tbd\%. Label-level shares differ from skill-level prevalence: harness-native
+clauses account for \tbd\% of all labels, so where they appear they are not the
+majority of a skill's content. \tbd\% of skills carry at least two classes and
+\tbd\% at least three, so mixed responsibility is the norm. The evidence mix is
+uneven: \tbd\% of skill-native clauses are instructions, whereas \tbd\% of
+tool/action clauses reach the mechanism level.
+
+\begin{table}[t]
+\centering
+\caption{RQ1: class prevalence over $n=400$ skills; CI is a Wilson 95\%
+interval and label share is the fraction of all labels carrying the class.}
+\label{tab:rq1}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Class & Skills & Prevalence & 95\% CI & Label share \\
+\midrule
+HN  & \tbd & \tbd\% & [\tbd, \tbd] & \tbd\% \\
+SK  & \tbd & \tbd\% & [\tbd, \tbd] & \tbd\% \\
+TL  & \tbd & \tbd\% & [\tbd, \tbd] & \tbd\% \\
+PC  & \tbd & \tbd\% & [\tbd, \tbd] & \tbd\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ2: where skill and harness intersect}
+Of the sampled skills, \tbd\% carry at least one harness-native responsibility,
+and those clauses make up \tbd\% of all labels. Only \tbd\% of harness-native
+clauses reach the mechanism level, while \tbd\% are asserted as instructions with
+no mechanism in the same skill---the assertion-without-mechanism rate.
+Table~\ref{tab:rq2} breaks this down by runtime surface: verification evidence
+(EVID) is the most frequently claimed but has the lowest mechanism share,
+whereas execution control (EXEC) is claimed less often and implemented more
+often.
+
+Of the harness-native clauses that ship a mechanism, \tbd\% duplicate a
+capability the target harness already provides natively (redundant), and \tbd\%
+supply a capability that is partial or absent (compensatory). For \tbd{} of the
+three harnesses the most common HN surface has no native equivalent, so part of
+the observed duplication compensates for a runtime gap.
+
+\begin{table}[t]
+\centering
+\caption{RQ2: harness-native clauses by runtime surface. Mech.: share at MEC;
+No mech.: share at INS or REQ without a MEC counterpart; Native: harnesses
+providing it.}
+\label{tab:rq2}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Surface & Clauses & Skills & Mech. & No mech. & Native \\
+\midrule
+CTX  & \tbd & \tbd & \tbd\% & \tbd\% & \tbd/3 \\
+EXEC & \tbd & \tbd & \tbd\% & \tbd\% & \tbd/3 \\
+ORCH & \tbd & \tbd & \tbd\% & \tbd\% & \tbd/3 \\
+TOOL & \tbd & \tbd & \tbd\% & \tbd\% & \tbd/3 \\
+STATE& \tbd & \tbd & \tbd\% & \tbd\% & \tbd/3 \\
+EVID & \tbd & \tbd & \tbd\% & \tbd\% & \tbd/3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ3: what is associated with the allocation}
+Skills that ship scripts have a \tbd{} higher harness-native share than skills
+that do not ($\rho=\tbd$, $p_{\text{Holm}}=\tbd$). Copy count is associated with
+\tbd{} and body length with the number of tension indicators ($\rho=\tbd$,
+$p_{\text{Holm}}=\tbd$). Description quality shows \tbd{} association with
+harness-native presence, and location class \tbd{}. After Holm correction,
+\tbd{} of the \tbd{} tested relationships remain significant.

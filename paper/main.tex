@@ -1,0 +1,74 @@
+% ===========================================================================
+%  Where Do Agent Capabilities Belong?
+%  A Mining Study of Skill-Harness Responsibility Boundaries
+%
+%  MSR 2027 Mining Challenge -- anonymous submission.
+%  Format: IEEEtran, 10pt, conference. 4 pages body + 1 page references.
+%  DO NOT change margins, font size, spacing, or add compsoc options.
+%
+%  This is the v0.1 framework. Every quantitative claim is either cited from
+%  a verified source or marked \tbd{} (to be derived from results/tables/).
+%  Rule: no \tbd{} may survive into the submitted version (see make check).
+% ===========================================================================
+\documentclass[10pt,conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{url}
+
+% --- internal placeholder macro -------------------------------------------
+% Usage: \tbd{} renders a visible TBD. scripts/check_paper.py counts them.
+\newcommand{\tbd}{\textbf{TBD}}
+% ---------------------------------------------------------------------------
+
+\begin{document}
+
+\title{Where Do Agent Capabilities Belong?\\
+A Mining Study of Skill--Harness\\
+Responsibility Boundaries}
+
+% Anonymous submission: no author identities, affiliations, or acknowledgements.
+\author{\IEEEauthorblockN{Anonymous Submission}}
+
+\maketitle
+
+\begin{abstract}
+Agent skills are folders of natural-language instructions that a coding agent
+loads at run time; the harness is the runtime that executes the agent around
+the model. Both layers can host the same capability---context budgeting,
+process lifecycle, verification gating---yet no study measures where real
+skills actually place such responsibilities. We mine the GitSkills corpus of
+3.8 million \texttt{SKILL.md} files and annotate a stratified sample of
+\tbd{} distinct skills with a four-class responsibility framework
+(harness-native, skill-native, tool/action, project context) and a four-level
+evidence ladder (mention, instruction, mechanism, requirement). We further
+contrast the annotated responsibilities against the source code of three
+open-source harnesses. We find that \tbd\% of sampled skills carry at least
+one harness-native responsibility and that \tbd\% of those are asserted
+without any mechanism, and we report which skill characteristics are
+associated with this allocation. Our codebook, labels, and analysis scripts
+are released for replication.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Agent Skills, Harness, Mining Software Repositories, Software Architecture
+\end{IEEEkeywords}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_research_questions}
+\input{sections/04_methodology}
+\input{sections/05_results}
+\input{sections/06_discussion}
+\input{sections/07_ethics}
+\input{sections/08_threats_to_validity}
+\input{sections/09_conclusion}
+
+\label{endofbody}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

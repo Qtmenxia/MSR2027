@@ -1,0 +1,27 @@
+% Table I -- the frozen responsibility framework (real content, not a result).
+\begin{table}[t]
+\centering
+\caption{Responsibility framework. Class follows the\emph{enforcement locus} of a
+clause: who must guarantee it happens. Evidence level records how strongly the
+skill ensures it.}
+\label{tab:framework}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.10\columnwidth}p{0.80\columnwidth}@{}}
+\toprule
+Code & Operational test \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Responsibility class (multi-label)}}\\
+PC & States a fact or convention of one project or environment. \\
+TL & Gives a deterministic usage of an interface. \\
+HN & Requires the runtime to guarantee an execution property. \\
+SK & Supplies transferable task knowledge or workflow. \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Evidence level (strongest locus)}}\\
+MEN & Names a mechanism; removing it changes no behaviour. \\
+INS & Directs behaviour in prose; compliance is the model's. \\
+MEC & Ships an executable artifact or exact command. \\
+REQ & States an invariant outside the model's discretion. \\
+\bottomrule
+\end{tabular}
+\end{table}

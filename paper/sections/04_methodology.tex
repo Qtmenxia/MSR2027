@@ -1,0 +1,94 @@
+\section{Dataset and Methodology}
+\label{sec:method}
+
+\subsection{Corpus and unit of analysis}
+We use GitSkills v1.0.0, a July 2026 snapshot released under CC-BY-4.0
+(DOI 10.5281/zenodo.21875637)~\cite{gitskills2027}: 3,797,117
+\texttt{SKILL.md} occurrences in 282,200 repositories, grouped by content hash
+into 1,877,981 distinct contents. Because half of the occurrences are verbatim
+copies, our unit is the \emph{distinct content}: one representative row per
+\texttt{file\_sha}, with occurrence counts used only as a covariate. A row
+enters the frame when it represents its content group, has valid YAML front
+matter, has the exact basename \texttt{SKILL.md}, has an untruncated folder
+listing, and has a body of at least 200 characters. The frame contains \tbd{}
+distinct skills, and every exclusion step is logged.
+
+\subsection{Responsibility framework}
+Table~\ref{tab:framework} and Fig.~\ref{fig:framework} summarise the framework.
+A clause is classified by its \emph{enforcement locus}: who must guarantee that
+the described behaviour happens. \emph{Harness-native} (HN) clauses require the
+runtime to ensure an execution property; \emph{skill-native} (SK) clauses supply
+transferable task knowledge; \emph{tool/action} (TL) clauses give a
+deterministic interface usage; and \emph{project context} (PC) clauses state
+facts or conventions of one project or environment. Clauses are tested in the
+order PC, TL, HN, SK, so local facts are removed before general judgement. A
+skill may carry several classes; we never force a mixed skill into one class.
+
+HN clauses are assigned to one of six runtime surfaces: context and memory
+budgeting (CTX), process and sandbox control (EXEC), orchestration (ORCH), tool
+routing and permission (TOOL), persistent state (STATE), and verification
+evidence (EVID), whose mapping to the subsystem decomposition
+of~\cite{harnesseng2026} is maintained per case. Each clause also carries one
+evidence level: \emph{mention} (MEN) names a mechanism without directing
+behaviour; \emph{instruction} (INS) directs behaviour in prose, so compliance is
+the model's; \emph{mechanism} (MEC) ships an executable artifact or exact
+command; \emph{requirement} (REQ) states an invariant that must hold outside the
+model's discretion. The level is the strongest locus the clause reaches; a
+clause that both instructs and ships code is recorded as MEC with INS as
+secondary evidence. MEN alone never supports an HN label, and a REQ must name
+its enforcement point.
+
+We count four boundary-tension indicators per skill: assertion without mechanism
+(an HN clause at INS level with no MEC counterpart); shadow mechanism (an HN
+clause at MEC level that the target harness already provides natively);
+unenforceable invariant (a REQ whose enforcement point is absent, e.g., an
+exit-code contract the harness does not implement); and environment hard-coding
+(a PC clause with absolute paths or preinstalled-package assumptions that bind
+the skill to one environment).
+
+\input{tables/tab1_framework}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.80\columnwidth]{figures/fig1_framework.pdf}
+\caption{The responsibility framework. Left: four classes separated by
+enforcement locus. Right: the evidence ladder, from naming a mechanism to
+requiring a runtime invariant.}
+\label{fig:framework}
+\end{figure}
+
+\subsection{Sampling and annotation}
+We stratify the frame by location class (canonical \texttt{.claude/skills} path,
+any other \texttt{skills/} directory, elsewhere), by whether the skill ships
+scripts, and by copy-count quartile, giving 24 strata allocated proportionally
+with a floor of six and a ceiling of forty. The sample is 400, bounding the
+worst-case 95\% confidence half-width at 4.9 percentage points, and a fixed seed
+makes the draw reproducible. Forty units form a pilot: the annotators jointly
+code eight, discuss them, then code the remaining 32 independently. Agreement is
+measured per class (Cohen's $\kappa$), for the ordinal evidence level (weighted
+$\kappa$), and overall (Krippendorff's $\alpha$); the codebook is frozen at
+version 1.1 before the main round.
+
+In the main round one annotator codes all 400 skills and a second codes a random
+20\% independently; disagreements are adjudicated against the verbatim text.
+Every label stores a quote of at most 200 characters and a file-and-line
+locator. The codebook includes three \emph{negative} cases that appear
+harness-native but are not: a tool-design remark that mentions context
+management, a prohibition that constrains only one output, and a
+preinstalled-package note.
+
+\subsection{Harness case study}
+We study three open-source harnesses---Codex CLI, Gemini CLI, and
+OpenCode---at pinned commits, because closed systems cannot support a verifiable
+judgement. For each we locate the implementation of the six surfaces and record
+source paths with an evidence snippet. Each HN clause is compared with the
+harness its skill appears to target: \emph{redundant} if the capability exists
+natively, \emph{compensatory} otherwise. We report both counts rather than
+treating shadow mechanisms as defects by default.
+
+\subsection{Analysis}
+Proportions carry Wilson intervals. Associations use Spearman's $\rho$ for
+continuous variables and Fisher's exact or $\chi^2$ with Cram\'er's $V$ for
+categorical ones, with Holm correction within each question at $\alpha=0.05$. A
+logistic model is fitted only if every predictor has at least ten events and is
+labelled exploratory. All statements are associational.

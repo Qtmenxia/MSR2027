@@ -1,0 +1,33 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Where the boundary sits.} The results describe an asymmetric boundary.
+Skills are overwhelmingly a vehicle for task knowledge and tool usage, yet a
+substantial minority also reach into runtime territory, most often as prose
+instruction. The practical implication is that the boundary is not so much
+contested as \emph{unenforced}: responsibilities a harness could guarantee are
+delegated to textual requests the model may or may not honour.
+
+\paragraph{Six surfaces, not one.} Treating harness-native content as a single
+category would hide the structure in Table~\ref{tab:rq2}. Verification evidence
+and context budgeting appear to be claimed far more often than they are
+mechanised, while execution control is claimed less but implemented more. This
+matches the reference architecture's finding that the evidence and feedback layer
+is the least realised~\cite{harnessingskills2026}, and explains why reliability
+is under-addressed in skill composition and change~\cite{howskillsevolve2026}: a
+skill can promise verification in a sentence without owning any verifier.
+
+\paragraph{Redundant versus compensatory duplication.} A shadow mechanism is not
+automatically waste. Where a harness already supervises processes, a skill that
+ships its own supervisor duplicates logic and risks drifting from the runtime's
+semantics---the exit-code contract is such a case. Where the harness offers
+nothing, the same script is reasonable compensation, and the design question
+becomes how to migrate it into the runtime without losing the authoring
+convenience that made the skill useful~\cite{formalskill2026}.
+
+\paragraph{Alternatives.} Our framing extends the harness anatomy of prior
+work~\cite{harnesseng2026} to the extension side and turns the normative layers
+of skill harnessing~\cite{harnessingskills2026} into measured quantities. At
+least three explanations compete with an architectural one: immature harness
+APIs, template copying, or prose being the cheapest medium regardless of layer;
+our cross-sectional design cannot separate them.

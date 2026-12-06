@@ -1,0 +1,46 @@
+\section{Introduction}
+\label{sec:intro}
+
+A coding agent is not a model alone. It is a model plus a \emph{harness}: the
+runtime that couples the model to the world through an execution loop, tools,
+context management, safety controls, orchestration, and extension
+surfaces~\cite{harnesseng2026}. In parallel, a second and far more accessible
+extension mechanism has appeared: the \emph{agent skill}, a folder containing a
+\texttt{SKILL.md} file with instructions and, optionally, scripts and reference
+material, loaded by the agent when it judges a task to match the skill
+description~\cite{gitskills2027}. Skills are no longer a curiosity: a July 2026
+crawl records 3,797,117 \texttt{SKILL.md} files in 282,200 repositories,
+collapsing to 1,877,981 distinct contents, of which 50.5\% of occurrences are
+verbatim copies of another file~\cite{gitskills2027}.
+
+Because a skill is prose that the model interprets, it can contain almost
+anything, including responsibilities that belong to the runtime. Three
+fragments from widely used public skills make this concrete. One instructs the
+agent to run a bundled helper with \texttt{--help} first and \emph{not} to read
+its source, because the source ``can be very large and thus pollute your
+context window''. Another ships a helper that manages the lifecycle of one or
+more development servers. A third forbids shipping a spreadsheet while a
+recalculation script reports formula errors, and warns that the error state is
+returned with exit code zero. Each fragment is functionally a claim about the
+runtime---a context budget, a process supervisor, an exit-code contract---yet
+none is enforced by a harness; all are prose the model is asked to honour.
+
+This raises a boundary question that current work leaves open. Harness anatomy
+maps the runtime's subsystems but does not read the skill side. Reference
+architectures prescribe how skill harnessing \emph{should} be layered, without
+measuring how it \emph{is} layered. Compilation approaches show that turning
+prose into mechanisms raises compliance, but not how much of the corpus already
+needs such treatment. Benchmarks measure whether skills help, and evolution
+studies classify how they change, but neither asks where a capability belongs.
+We ask directly: what do real skills encapsulate (RQ1); how much of that content
+re-implements harness-native responsibilities, and where do the layers intersect
+(RQ2); and which skill characteristics are associated with this allocation
+(RQ3).
+
+We contribute: (i) a framework that assigns a clause to a layer by its
+\emph{enforcement locus}, with a four-level evidence ladder and four countable
+boundary-tension indicators (Section~\ref{sec:method}); (ii) a measurement of
+\tbd{} distinct skills from GitSkills, dual-coded for reliability under a
+codebook with real positive and negative examples; (iii) a cross-check against
+three open-source harnesses, separating redundant from compensatory
+re-implementation; and (iv) a replication package.
