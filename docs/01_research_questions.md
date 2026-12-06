@@ -64,7 +64,7 @@ RQ3  Why-ish ── 辅助解释：什么特征与这种分配/边界问题相�
 |---|---|---|
 | **HN prevalence** | `P(HN present)`，带 CI | "有多少 Skill 在干 Harness 的活" |
 | **HN share** | `HN 标签数 / 全部标签数` | "Harness 职责占 Skill 内容的比例" |
-| **Harnes leakage rate** | 带 ≥1 个 `HN` 标签、且该标签能被映射到某个 Harness 子系统的 Skill 比例 | RQ2 主结论 |
+| **Harness leakage rate** | 带 ≥1 个 `HN` 标签、且该标签能被映射到某个 Harness 子系统的 Skill 比例 | RQ2 主结论 |
 | **Shadow implementation rate** | `HN` 标签中证据等级为 `MEC` 的比例 | "是否真的用代码实现，而非只写一句要求" |
 | **Assertion-without-mechanism rate** | `HN` 标签中证据等级为 `INS`/`REQ` 且无 `MEC` 的比例 | 边界张力 BT1 的量化 |
 | **Intersection matrix** | `HN` 子类 × Harness 子系统 的计数矩阵 | "交叉在哪" |
