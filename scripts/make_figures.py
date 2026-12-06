@@ -113,8 +113,13 @@ def draw() -> None:
                             shrinkA=0, shrinkB=0),
         )
 
-    fig.savefig(OUT / "fig1_framework.pdf")
-    fig.savefig(OUT / "fig1_framework.png", dpi=300)
+    # Deterministic output: drop the timestamp/version metadata so that
+    # re-running the script produces byte-identical files (checked by git).
+    fig.savefig(
+        OUT / "fig1_framework.pdf",
+        metadata={"CreationDate": None, "ModDate": None, "Producer": None, "Creator": None},
+    )
+    fig.savefig(OUT / "fig1_framework.png", dpi=300, metadata={"Software": None})
     plt.close(fig)
     print(f"wrote {OUT / 'fig1_framework.pdf'}")
     print(f"wrote {OUT / 'fig1_framework.png'}")
